@@ -10,61 +10,78 @@ class SplashScreen extends StatelessWidget {
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
+          padding: const EdgeInsets.symmetric(horizontal: 28),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              const Spacer(flex: 3),
+
               /// App Icon
               Container(
-                width: 80,
-                height: 80,
+                width: 96,
+                height: 96,
                 decoration: BoxDecoration(
                   color: const Color(0xFFE1F5EE),
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(26),
                 ),
                 child: const Icon(
-                  Icons.menu_book_rounded,
+                  Icons.auto_stories_rounded,
                   color: Color(0xFF1D9E75),
-                  size: 36,
+                  size: 44,
                 ),
               ),
 
-              const SizedBox(height: 24),
+              const SizedBox(height: 28),
 
               /// Title
               const Text(
                 "Study Planner",
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF111111),
+                  letterSpacing: -0.3,
+                ),
               ),
 
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
 
               /// Description
               const Text(
                 "Organize your time and study smarter.\nAutomatic daily plan for every subject.",
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14, color: Colors.grey),
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Color(0xFF888780),
+                  height: 1.6,
+                ),
               ),
 
-              const SizedBox(height: 40),
+              const Spacer(flex: 2),
 
               /// Get Started Button
               SizedBox(
                 width: double.infinity,
+                height: 54,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF1D9E75),
+                    foregroundColor: Colors.white,
+                    elevation: 0,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                   ),
                   onPressed: () {
-                    Get.offAllNamed("/home");
+                    Get.offAllNamed("/main");
                   },
                   child: const Text(
                     "Get Started",
-                    style: TextStyle(fontSize: 16),
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0.1,
+                    ),
                   ),
                 ),
               ),
@@ -74,17 +91,27 @@ class SplashScreen extends StatelessWidget {
               /// Login Button
               SizedBox(
                 width: double.infinity,
+                height: 54,
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
+                    foregroundColor: const Color(0xFF1D9E75),
+                    side: const BorderSide(color: Color(0xFFD3D1C7), width: 1),
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                   ),
-                  onPressed: () {},
-                  child: const Text("I already have an account"),
+                  onPressed: () {
+                    Get.offAllNamed("/login");
+                  },
+                  child: const Text(
+                    "I already have an account",
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+                  ),
                 ),
               ),
+
+              const SizedBox(height: 32),
             ],
           ),
         ),
